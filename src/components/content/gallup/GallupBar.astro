@@ -14,6 +14,8 @@ interface Props {
 }
 
 const { label, value, tone = '', note } = Astro.props;
+// Said in words where the chart has the colour legend (see gallup.css)
+const toneNote = tone === 'accent' ? 'ráðandi tól' : tone === 'icelandic' ? 'íslenskt tól' : '';
 const number = Number(value) || 0;
 const shown = number.toLocaleString('is-IS', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 // Phosphor Icons (regular): user for the human translation, robot for the machines
@@ -25,7 +27,10 @@ const icon =
 
 <div class:list={['g-row', tone]} style={`--v: ${number}`}>
   <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d={icon} /></svg>
-  <span class="label">{label}</span>
+  <span class="label">
+    {label}
+    {toneNote && <span class="tone-note"> ({toneNote})</span>}
+  </span>
   <span class="track">
     {
       tone === 'outside' ? (

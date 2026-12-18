@@ -44,12 +44,14 @@ const Wrapper = collapsible ? 'details' : 'div';
     list-style: none;
   }
 
+  /* Each link is at least 24px tall (target size); the padding takes the place of most of the gap */
   li + li {
-    margin-top: 0.5rem;
+    margin-top: 0.125rem;
   }
 
   a {
     display: block;
+    padding-block: 0.1875rem;
     text-decoration: none;
   }
 

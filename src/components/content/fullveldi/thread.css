@@ -11,7 +11,7 @@
 
 /* The numerals 1–3 look the same in every form of the thread */
 .fv-numeral {
-  color: var(--cat-text);
+  color: var(--cat-ink);
   font-family: var(--font-serif);
   font-weight: 500;
   font-variant-numeric: lining-nums;

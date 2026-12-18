@@ -6,6 +6,11 @@
  * <Figure image="mynd-1.png" alt="…" kind="Mynd" number="1.1" title="…">
  *   Caption text<Ref n={3} />
  * </Figure>
+ *
+ * `alt` says what the picture shows, for those who cannot see it; for a chart or a table
+ * that means its main numbers and conclusion. A figure without one shows a notice in
+ * drafts and is listed in the build log, but never breaks the build. A picture that is
+ * decoration only is marked `decorative` instead.
  */
 import { Image } from 'astro:assets';
 import { resolveImage } from '@/lib/images';
@@ -13,16 +18,28 @@ import { resolveImage } from '@/lib/images';
 interface Props {
   image: string;
   alt?: string;
+  /** Decoration only: screen readers skip it and no description is needed. */
+  decorative?: boolean;
   kind?: 'Mynd' | 'Tafla';
   number?: string;
   title?: string;
 }
 
-const { image, alt = '', kind = 'Mynd', number, title } = Astro.props;
+const { image, kind = 'Mynd', number, title, decorative = false } = Astro.props;
+const alt = decorative ? '' : (Astro.props.alt ?? '');
 const src = resolveImage(image, Astro.locals.articleId);
 const hasCaption = Astro.slots.has('default') || number;
+const undescribed = !decorative && !alt.trim();
+if (undescribed) console.warn(`Mynd án lýsingar fyrir skjálesara: ${image} (grein: ${Astro.locals.articleId ?? '?'})`);
 ---
 
+{
+  undescribed && Astro.locals.articleDraft && (
+    <p class="missing" role="note">
+      Þessa mynd vantar lýsingu fyrir skjálesara („Lýsing fyrir skjálesara“ í ritlinum). (Sést aðeins í drögum.)
+    </p>
+  )
+}
 <figure class="figure">
   {title && <p class="title">{title}</p>}
   <div class="media">
@@ -39,6 +56,14 @@ const hasCaption = Astro.slots.has('default') || number;
 </figure>
 
 <style>
+  .missing {
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius);
+    background: #ffca58;
+    font-size: var(--body-xs);
+    font-weight: 600;
+  }
+
   .figure {
     margin-inline: 0;
   }

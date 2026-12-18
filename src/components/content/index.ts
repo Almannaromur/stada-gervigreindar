@@ -11,6 +11,7 @@ export { default as Columns } from './Columns.astro';
 export { default as Disclosure } from './Disclosure.astro';
 export { default as Figure } from './Figure.astro';
 export { default as Interview } from './Interview.astro';
+export { default as Lang } from './Lang.astro';
 export { default as Lead } from './Lead.astro';
 export { default as Note } from './Note.astro';
 export { default as Pillars } from './Pillars.astro';

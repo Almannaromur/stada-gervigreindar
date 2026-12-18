@@ -6,7 +6,7 @@
  */
 
 :is(.gallup, .g-hero, .g-stats, .g-chart, .g-method) {
-  --g-muted: #7c736e; /* the site's #908883, darkened so small text stays legible */
+  --g-muted: #726a65; /* the site's #908883, darkened to 4.5:1 contrast for small text */
   --g-surface-light: #fffdf6;
   --g-gradient: linear-gradient(180deg, #c6f4ff 0%, #e9f6e4 38%, #f8efb4 68%, #fdf8ee 100%);
   --g-tint: linear-gradient(150deg, #e7f9ff 0%, #fbf3cf 100%);
@@ -59,7 +59,7 @@
 }
 
 .gallup > p a:hover {
-  color: var(--cat-text);
+  color: var(--cat-ink);
 }
 
 @media (max-width: 45rem) {
@@ -108,7 +108,7 @@
 }
 
 .g-hero .tag {
-  color: var(--cat-text);
+  color: var(--cat-ink);
   font: 600 0.875rem / 1.24 var(--font-sans);
   text-decoration: none;
 }
@@ -347,7 +347,7 @@
 }
 
 .g-swatch.icelandic {
-  background: var(--g-icelandic);
+  background: repeating-linear-gradient(135deg, transparent 0 2px, rgb(255 255 255 / 0.38) 2px 4px), var(--g-icelandic);
 }
 
 .g-swatch.other {
@@ -419,8 +419,24 @@
   background: var(--g-accent);
 }
 
+/* Striped as well as coloured, so the Icelandic tools can be told apart without colour */
 .g-row.icelandic .bar {
-  background: var(--g-icelandic);
+  background: repeating-linear-gradient(135deg, transparent 0 4px, rgb(255 255 255 / 0.38) 4px 6px), var(--g-icelandic);
+}
+
+/* The kind of tool in words, for screen readers; only in charts that have the legend */
+.g-row .tone-note {
+  display: none;
+}
+
+.g-chart:has(.g-legend) .g-row .tone-note {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Human translation: the yardstick, dashed; its value also draws a line through the rows below */
