@@ -17,13 +17,17 @@ interface Props {
 const { label, value, max = 5, compact = false } = Astro.props;
 
 const scale: ScaleColor[] = ['red', 'orange', 'yellow', 'blue', 'green'];
-const { base: bg, text: fg } = scaleColors[scale[Math.round((value / max) * 5) - 1] ?? 'yellow'];
+const color = scale[Math.round((value / max) * 5) - 1] ?? 'yellow';
+const { base: bg, text } = scaleColors[color];
+// White on the red is 3.2:1, enough for a large box title but not for the badge's small text
+const fg = color === 'red' ? '#2a1a18' : text;
 ---
 
 <span class="rating">
   {label && <span class="label">{label}:</span>}
-  <span class="badge" style={`--badge-bg: ${bg}; --badge-fg: ${fg}`} aria-label={`${value} af ${max}`}>
-    <span aria-hidden="true">{compact ? value : `${value} af ${max}`}</span>
+  <span class="badge" style={`--badge-bg: ${bg}; --badge-fg: ${fg}`}>
+    {/* Always read out in full ("4 af 5"), also where only the number is shown */}
+    {compact ? <><span aria-hidden="true">{value}</span><span class="visually-hidden">{value} af {max}</span></> : `${value} af ${max}`}
   </span>
 </span>
 

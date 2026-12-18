@@ -21,6 +21,7 @@
   /* Category colours: set per page/section with categoryVars() */
   --cat-base: #b6b5a2;
   --cat-text: var(--color-text);
+  --cat-ink: var(--color-text); /* --cat-text for words: dark enough for 4.5:1 contrast */
 
   /* Type */
   /* Families (with metric-matched fallbacks) come from the Fonts API in astro.config.mjs */

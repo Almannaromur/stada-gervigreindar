@@ -1,0 +1,18 @@
+---
+/**
+ * Marks words in another language, so screen readers pronounce them in that language
+ * instead of reading them with the Icelandic voice (WCAG 3.1.2). Looks like ordinary text.
+ *
+ * …sem á ensku kallast <Lang code="en">large language models</Lang>.
+ *
+ * For a phrase or a quote. Single established loanwords and names (ChatGPT, OpenAI) need no mark.
+ */
+interface Props {
+  /** Language code: en, da, de, fr … */
+  code?: string;
+}
+
+const { code = 'en' } = Astro.props;
+---
+
+<span lang={code || 'en'}><slot /></span>

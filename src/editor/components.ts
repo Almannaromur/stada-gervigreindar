@@ -7,13 +7,15 @@
  *   wrapper:   has content between the tags  <Box title="…">…</Box>
  *   block:     stands alone                  <Rating value={3} />
  *   inline:    sits inside a line of text    …text<Ref n={2} />
+ *   mark:      wraps selected words          …<Lang code="en">large language models</Lang>
  *   repeating: holds only the listed components  <Timeline><TimelineItem …>…</TimelineItem></Timeline>
  *
  * `forSpecificLocations: true` keeps a component out of the insert menu, so it can
  * only be added inside the repeating component that lists it (its "Insert" button).
  */
 import { fields } from '@keystatic/core';
-import { block, inline, repeating, wrapper } from '@keystatic/core/content-components';
+import { block, inline, mark, repeating, wrapper } from '@keystatic/core/content-components';
+import { createElement } from 'react';
 import { boxIcons } from '../lib/icons';
 import { fvFigures } from '../components/content/fullveldi/figures';
 import { pillars, threadLines } from '../components/content/fullveldi/thread';
@@ -131,7 +133,11 @@ export const components = {
     description: 'Mynd með númeri og myndatexta. Myndatextinn fer í reitinn fyrir neðan.',
     schema: {
       image: requiredArticleImage('Mynd'),
-      alt: fields.text({ label: 'Lýsing fyrir skjálesara', description: 'Hvað sýnir myndin? Sleppið ef myndatextinn lýsir henni.' }),
+      alt: fields.text({
+        label: 'Lýsing fyrir skjálesara',
+        description: 'Hvað sýnir myndin? Fyrir gröf og töflur: helstu tölur og niðurstaðan. Án lýsingar fá þau sem sjá ekki myndina ekkert af efni hennar.',
+        multiline: true,
+      }),
       kind: fields.select({
         label: 'Tegund',
         options: [
@@ -168,6 +174,39 @@ export const components = {
     description: 'Númer heimildar í listanum „Heimildir“ (fyrsta = 1).',
     schema: {
       n: fields.integer({ label: 'Númer heimildar', validation: { min: 1, isRequired: true } }),
+    },
+  }),
+
+  Lang: mark({
+    label: 'Erlent mál (fyrir skjálesara)',
+    // The toolbar button: this file is plain TypeScript, so the icon is built without JSX
+    icon: createElement(
+      'svg',
+      { viewBox: '0 0 24 24', width: 20, height: 20, 'aria-hidden': true },
+      createElement(
+        'text',
+        { x: 12, y: 19, textAnchor: 'middle', fontSize: 19, fontFamily: 'system-ui, sans-serif', textLength: 23, lengthAdjust: 'spacingAndGlyphs', fontWeight: 600, fill: 'currentColor', stroke: 'none' },
+        'EN',
+      ),
+    ),
+    tag: 'span',
+    // Dotted underline in the editor only; on the site the words look like the text around them
+    style: { textDecoration: 'underline dotted', textUnderlineOffset: '3px' },
+    schema: {
+      code: fields.select({
+        label: 'Tungumál',
+        description: 'Skjálesarar lesa merktan texta með réttum framburði. Fyrir orðasambönd og tilvitnanir, ekki stök tökuorð eða nöfn.',
+        options: [
+          { label: 'Enska', value: 'en' },
+          { label: 'Danska', value: 'da' },
+          { label: 'Norska', value: 'no' },
+          { label: 'Sænska', value: 'sv' },
+          { label: 'Þýska', value: 'de' },
+          { label: 'Franska', value: 'fr' },
+          { label: 'Spænska', value: 'es' },
+        ],
+        defaultValue: 'en',
+      }),
     },
   }),
 

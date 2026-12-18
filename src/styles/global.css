@@ -43,6 +43,8 @@ h5 {
   font-family: var(--font-serif);
   font-weight: 500;
   line-height: 1.32;
+  /* A long Icelandic compound breaks instead of pushing the page wider than a phone screen */
+  overflow-wrap: break-word;
 }
 
 h1 {
