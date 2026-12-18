@@ -138,6 +138,11 @@ export const components = {
         description: 'Hvað sýnir myndin? Fyrir gröf og töflur: helstu tölur og niðurstaðan. Án lýsingar fá þau sem sjá ekki myndina ekkert af efni hennar.',
         multiline: true,
       }),
+      decorative: fields.checkbox({
+        label: 'Skrautmynd',
+        description: 'Hakið við ef myndin er aðeins til skrauts og miðlar engu efni. Skjálesarar sleppa henni þá og lýsingar er ekki þörf.',
+        defaultValue: false,
+      }),
       kind: fields.select({
         label: 'Tegund',
         options: [
